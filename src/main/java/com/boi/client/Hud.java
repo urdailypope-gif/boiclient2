@@ -41,7 +41,7 @@ public class Hud {
             }
         }
         if (s.on("Spotify")) {
-            String t = Spotify.title.isEmpty() ? (Spotify.connected ? "Nothing playing" : "Spotify: not connected") : Spotify.title;
+            String t = Spotify.title.isEmpty() ? (Spotify.connected ? "Nothing playing" : "Open Spotify app") : Spotify.title;
             String a = Spotify.artist;
             if (t.length() > 26) t = t.substring(0, 26) + "..";
             if (a.length() > 26) a = a.substring(0, 26) + "..";
