@@ -30,13 +30,14 @@ public class MenuScreen extends Screen {
         final Supplier<String> label; final BooleanSupplier on; final int kind; final int color;
         // kind: 0 = sidebar tab, 1 = toggle switch, 2 = color swatch
         Flat(int x, int y, int w, int h, int kind, int color, Supplier<String> label, BooleanSupplier on, PressAction press) {
-            super(x, y, w, h, Text.empty(), press, DEFAULT_NARRATION_SUPPLIER);
+            super(x, y, w, h, Text.literal(""), press, DEFAULT_NARRATION_SUPPLIER);
             this.kind = kind; this.color = color; this.label = label; this.on = on;
         }
-        @Override protected void renderWidget(DrawContext c, int mx, int my, float d) {
+        @Override protected void drawIcon(DrawContext c, int mx, int my, float d) {
             var tr = MinecraftClient.getInstance().textRenderer;
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean sel = on.getAsBoolean(), hov = isHovered();
+            c.fill(x, y, x + w, y + h, kind == 0 ? NAVY2 : 0xFF0A1428);
             if (kind == 0) {
                 if (sel) { fillR(c, x, y, w, h, 0xFF1B3A80); c.fill(x, y + 2, x + 2, y + h - 2, BoiAccent.get()); }
                 else if (hov) fillR(c, x, y, w, h, 0xFF142B5C);
