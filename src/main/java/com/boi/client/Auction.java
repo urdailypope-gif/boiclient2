@@ -18,6 +18,10 @@ public class Auction {
         new P(Pattern.compile("(?i)\\byour\\s+(.+?)\\s+(?:has\\s+been\\s+|was\\s+)?sold\\s+for\\s+" + AMT), true, 1, 2),
         // "You bought 1 Totem of Undying for $43.7K" / "Bought 1 Totem ... for $43.7K" / purchased
         new P(Pattern.compile("(?i)\\b(?:bought|purchased)\\s+(.+?)\\s+(?:from\\s+\\S+\\s+)?for\\s+" + AMT), false, 1, 2),
+        // Fallback for /sell and other wordings: any line with "sold" and a $ amount, e.g. "Sold 64 Diamond: $12.8K"
+        new P(Pattern.compile("(?i)\\bsold\\b(.*?)" + AMT), true, 1, 2),
+        // "+$12.8K" next to the word selling/sell
+        new P(Pattern.compile("(?i)\\bsell(?:ing)?\\b(.*?)" + AMT), true, 1, 2),
     };
 
     public static boolean handle(State s, String line) {
@@ -30,7 +34,8 @@ public class Auction {
             if (amt <= 0) continue;
             if (p.sale()) { s.sales += amt; s.sold++; } else { s.spent += amt; s.bought++; }
             State.Tx t = new State.Tx();
-            t.type = p.sale() ? "SOLD" : "BOUGHT"; t.item = m.group(p.item()); t.amount = amt;
+            String item = m.group(p.item()).replaceAll("^[\\s:,\\-]+|[\\s:,\\-]+$", ""); if (item.isEmpty()) item = "items";
+            t.type = p.sale() ? "SOLD" : "BOUGHT"; t.item = item; t.amount = amt;
             t.time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));
             s.txs.add(t);
             while (s.txs.size() > 100) s.txs.remove(0);
