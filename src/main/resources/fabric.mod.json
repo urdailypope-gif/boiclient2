@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "boiclient",
+  "version": "${version}",
+  "name": "Boi Client",
+  "description": "Boi Client: menu, HUD modules, themes and auction tracking.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.boi.client.BoiClient"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.11", "fabric-api": "*" }
+}
