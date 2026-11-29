@@ -30,7 +30,7 @@ public class MenuScreen extends Screen {
         final Supplier<String> label; final BooleanSupplier on; final int kind; final int color;
         // kind: 0 = sidebar tab, 1 = toggle switch, 2 = color swatch
         Flat(int x, int y, int w, int h, int kind, int color, Supplier<String> label, BooleanSupplier on, PressAction press) {
-            super(x, y, w, h, Text.literal(""), press, DEFAULT_NARRATION_SUPPLIER);
+            super(x, y, w, h, net.minecraft.text.Text.literal(""), press, DEFAULT_NARRATION_SUPPLIER);
             this.kind = kind; this.color = color; this.label = label; this.on = on;
         }
         @Override protected void drawIcon(DrawContext c, int mx, int my, float d) {
