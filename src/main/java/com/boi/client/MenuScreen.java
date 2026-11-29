@@ -139,7 +139,7 @@ public class MenuScreen extends Screen {
         // step graph of running profit
         // now playing card
         fillR(c, cx, y + 44, cw, 26, CARD);
-        String np = Spotify.title.isEmpty() ? (Spotify.connected ? "Nothing playing" : "Spotify: /boi spotify id <clientId>, then /boi spotify login") : Spotify.title + " - " + Spotify.artist;
+        String np = Spotify.title.isEmpty() ? (Spotify.connected ? "Nothing playing" : "Open the Spotify app on your PC and play a song") : Spotify.title + " - " + Spotify.artist;
         if (np.length() > 58) np = np.substring(0, 58) + "..";
         c.drawTextWithShadow(tr, "NOW PLAYING", cx + 6, y + 49, MUTE);
         c.drawTextWithShadow(tr, np, cx + 6, y + 59, TXT);
