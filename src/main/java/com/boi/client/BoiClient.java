@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
@@ -48,16 +47,7 @@ public class BoiClient implements ClientModInitializer {
                 .then(ClientCommandManager.literal("debug").executes(c -> {
                     state.debug = !state.debug; state.save();
                     say("Debug " + (state.debug ? "ON" : "OFF")); return 1; }))
-                .then(ClientCommandManager.literal("spotify")
-                    .then(ClientCommandManager.literal("id").then(ClientCommandManager.argument("clientId", StringArgumentType.word()).executes(c -> {
-                        state.spotifyClientId = StringArgumentType.getString(c, "clientId"); state.save();
-                        say("Spotify client ID saved. Now type /boi spotify login"); return 1; })))
-                    .then(ClientCommandManager.literal("login").executes(c -> {
-                        try { Spotify.login(state); say("Opening Spotify login in your browser..."); }
-                        catch (Exception e) { say(e.getMessage()); }
-                        return 1; }))
-                    .then(ClientCommandManager.literal("logout").executes(c -> { Spotify.logout(state); say("Spotify disconnected."); return 1; }))
-                    .executes(c -> { say("Spotify: " + Spotify.status); return 1; }))
+                .then(ClientCommandManager.literal("spotify").executes(c -> { say("Spotify: " + Spotify.status + (Spotify.title.isEmpty() ? "" : " - " + Spotify.artist + " - " + Spotify.title)); return 1; }))
                 .executes(c -> { say("Right Shift opens the menu. /boi spotify, /boi debug, /boi reset"); return 1; })));
     }
 
